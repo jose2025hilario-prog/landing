@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass Gratuita & Curso Avanzado</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Barra superior de urgencia -->
+    <div class="top-banner">
+        <span>⚡ EVENTO EN VIVO: Cupos limitados — Inicia en:</span>
+        <div id="countdown" class="countdown">00d 00h 00m 00s</div>
+    </div>
+
+    <!-- Sección Principal (Hero + Registro Webinar) -->
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">WEBINAR GRATUITO 100% EN VIVO</span>
+                <h1>Domina las estrategias de <span class="highlight">Alta Conversión</span> desde cero</h1>
+                <p class="subtitle">Descubre el sistema paso a paso que están utilizando los profesionales digitales para escalar sus resultados sin perder tiempo ni presupuesto.</p>
+                
+                <ul class="benefits-list">
+                    <li>✔ Arquitectura exacta de embudos que convierten visitantes en clientes.</li>
+                    <li>✔ Automatización de procesos y cierre de ventas efectivo.</li>
+                    <li>✔ Sesión de preguntas y respuestas en directo al finalizar.</li>
+                </ul>
+            </div>
+
+            <!-- Formulario de Captación -->
+            <div class="form-card" id="registro">
+                <h2>Reserva tu lugar gratis</h2>
+                <p class="form-desc">Ingresa tus datos para recibir el enlace privado de acceso.</p>
+                
+                <form id="webinarForm">
+                    <div class="input-group">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" placeholder="Ej. Carlos Mendoza" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="whatsapp">WhatsApp (Opcional para recordatorio)</label>
+                        <input type="tel" id="whatsapp" placeholder="+502 0000 0000">
+                    </div>
+                    <button type="submit" class="btn-primary" id="btnSubmitWebinar">
+                        QUIERO MI ACCESO GRATUITO
+                    </button>
+                </form>
+                <div id="webinarFeedback" class="feedback-msg"></div>
+                <p class="privacy-note">🔒 Tus datos están 100% seguros. Cero spam.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de Venta del Curso -->
+    <section class="course-section" id="curso">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">ACCESO INMEDIATO</span>
+                <h2>Lleva tus resultados al siguiente nivel con el <span class="highlight">Curso Completo</span></h2>
+                <p>Si deseas acelerar tu aprendizaje con plantillas, código fuente y mentoría directa, inscríbete hoy con precio especial de lanzamiento.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Plan Estándar -->
+                <div class="price-card">
+                    <h3>Acceso Esencial</h3>
+                    <div class="price">$49 <span>USD</span></div>
+                    <p class="price-desc">Ideal para aprender a tu propio ritmo.</p>
+                    <ul class="plan-features">
+                        <li>✔ Acceso de por vida a los 8 módulos en video</li>
+                        <li>✔ Plantillas descargables listas para usar</li>
+                        <li>✔ Certificado de finalización</li>
+                        <li class="disabled">✖ Soporte VIP por WhatsApp</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="abrirCheckout('Acceso Esencial', 49)">
+                        Inscribirme al Plan Esencial
+                    </button>
+                </div>
+
+                <!-- Plan Pro (Destacado) -->
+                <div class="price-card featured">
+                    <div class="popular-tag">MÁS ELEGIDO</div>
+                    <h3>Programa Completo + Mentoría</h3>
+                    <div class="price">$97 <span>USD</span></div>
+                    <p class="price-desc">Todo incluido + acompañamiento directo.</p>
+                    <ul class="plan-features">
+                        <li>✔ Todo lo incluido en el Acceso Esencial</li>
+                        <li>✔ 4 sesiones grupales de revisión en vivo</li>
+                        <li>✔ Grupo privado y soporte directo por WhatsApp</li>
+                        <li>✔ Actualizaciones futuras sin costo extra</li>
+                    </ul>
+                    <button class="btn-primary" onclick="abrirCheckout('Programa Completo + Mentoría', 97)">
+                        Obtener Acceso Total Ahora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Checkout / Pago -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarCheckout()">&times;</span>
+            <h3>Finalizar Inscripción</h3>
+            <p id="selectedPlanText" class="modal-plan-info"></p>
+            
+            <form id="checkoutForm">
+                <div class="input-group">
+                    <label for="buyNombre">Nombre del estudiante *</label>
+                    <input type="text" id="buyNombre" required placeholder="Tu nombre completo">
+                </div>
+                <div class="input-group">
+                    <label for="buyEmail">Correo donde recibirás el acceso *</label>
+                    <input type="email" id="buyEmail" required placeholder="tu@correo.com">
+                </div>
+                
+                <div class="payment-options">
+                    <button type="submit" class="btn-primary">
+                        Confirmar Orden y Pagar con PayPal / Tarjeta
+                    </button>
+                    <a id="whatsappCheckoutBtn" href="#" target="_blank" class="btn-whatsapp">
+                        💬 Comprar o consultar por WhatsApp
+                    </a>
+                </div>
+            </form>
+            <div id="checkoutFeedback" class="feedback-msg"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Academia Digital. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
